@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+notebooks/*.csv
+notebooks/*.png
+notebooks/*.html

@@ -66,14 +66,201 @@ Test set of 2,000 pixels:
 The results are also compared with the original 1994 Statlog study, where KNN was best at about 9.4% test error; here the best models reach about 8.1% error.
 
 
+## Notebook figures
+
+HistGradientBoosting classified 91.9% of the 2,000 test pixels correctly. The off-diagonal cells show which land-cover types the model confused.
+
+![Confusion matrix for the selected HistGradientBoosting model](reports/figures/32_fig_champion_cm.png)
+
+[Browse all figures](reports/figures/) or expand a section below.
+
+<details>
+<summary>Model comparison and class-level performance (3 figures)</summary>
+
+**Test accuracy across classifiers**
+
+![Test accuracy across classifiers](reports/figures/29_fig_leaderboard.png)
+
+**Accuracy and training cost**
+
+![Accuracy and training cost](reports/figures/30_cell110.png)
+
+**F1 scores by land-cover class**
+
+![F1 scores by land-cover class](reports/figures/31_fig_per_class_f1.png)
+
+</details>
+
+<details>
+<summary>Uncertainty, calibration and errors (6 figures)</summary>
+
+**ROC and precision–recall curves**
+
+![ROC and precision–recall curves](reports/figures/33_fig_roc_pr.png)
+
+**Bootstrap intervals for the leading models**
+
+![Bootstrap intervals for the leading models](reports/figures/34_fig_bootstrap_ci.png)
+
+**Probability calibration across models**
+
+![Probability calibration across models](reports/figures/35_fig_calibration.png)
+
+**Learning curve for the selected classifier**
+
+![Learning curve for the selected classifier](reports/figures/36_cell121.png)
+
+**Most frequent class confusions**
+
+![Most frequent class confusions](reports/figures/37_fig_error_analysis.png)
+
+**Misclassified damp grey soil pixels**
+
+![Misclassified damp grey soil pixels](reports/figures/38_fig_damp_grey_soil.png)
+
+</details>
+
+<details>
+<summary>Spectral features and data preparation (7 figures)</summary>
+
+**Land-cover class frequencies in the training and test sets**
+
+![Land-cover class frequencies in the training and test sets](reports/figures/01_fig_class_distribution.png)
+
+**Central pixel spectral signatures by class**
+
+![Central pixel spectral signatures by class](reports/figures/02_fig_spectral_signatures.png)
+
+**Pairwise scatter plots of the four central bands**
+
+![Pairwise scatter plots of the four central bands](reports/figures/03_cell20.png)
+
+**Correlations among the 36 input features**
+
+![Correlations among the 36 input features](reports/figures/04_fig_correlation.png)
+
+**Vegetation index and local homogeneity by class**
+
+![Vegetation index and local homogeneity by class](reports/figures/05_fig_ndvi_homogeneity.png)
+
+**Principal components and projections**
+
+![Principal components and projections](reports/figures/06_fig_projections.png)
+
+**Feature scales before and after standardization**
+
+![Feature scales before and after standardization](reports/figures/07_cell33.png)
+
+</details>
+
+<details>
+<summary>Decision boundaries and nearest neighbors (6 figures)</summary>
+
+**Tree depth and the bias–variance trade-off**
+
+![Tree depth and the bias–variance trade-off](reports/figures/08_fig_bias_variance.png)
+
+**Classifier decision boundaries**
+
+![Classifier decision boundaries](reports/figures/09_fig_decision_boundaries.png)
+
+**Validation accuracy by neighbor count**
+
+![Validation accuracy by neighbor count](reports/figures/10_cell49.png)
+
+**KNN performance across distance metrics**
+
+![KNN performance across distance metrics](reports/figures/11_cell50.png)
+
+**KNN hyperparameter search**
+
+![KNN hyperparameter search](reports/figures/12_cell51.png)
+
+**Boundary smoothness as neighbor count changes**
+
+![Boundary smoothness as neighbor count changes](reports/figures/13_cell52.png)
+
+</details>
+
+<details>
+<summary>Bayesian and linear classifiers (5 figures)</summary>
+
+**Class likelihoods for one spectral feature**
+
+![Class likelihoods for one spectral feature](reports/figures/14_fig_bayes_1d.png)
+
+**Cost-sensitive Bayesian decisions**
+
+![Cost-sensitive Bayesian decisions](reports/figures/15_fig_bayes_cost.png)
+
+**Naive Bayes prediction confidence**
+
+![Naive Bayes prediction confidence](reports/figures/16_fig_naive_bayes.png)
+
+**Regularization paths for linear classifiers**
+
+![Regularization paths for linear classifiers](reports/figures/17_cell69.png)
+
+**Logistic regression coefficients**
+
+![Logistic regression coefficients](reports/figures/18_cell71.png)
+
+</details>
+
+<details>
+<summary>Trees, ensembles and feature comparisons (10 figures)</summary>
+
+**Validation accuracy under tree pre-pruning**
+
+![Validation accuracy under tree pre-pruning](reports/figures/19_cell78.png)
+
+**Accuracy along the pruning path**
+
+![Accuracy along the pruning path](reports/figures/20_cell80.png)
+
+**Decision tree with three levels of splits**
+
+![Decision tree with three levels of splits](reports/figures/21_cell83.png)
+
+**Top features in the pruned tree**
+
+![Top features in the pruned tree](reports/figures/22_cell84.png)
+
+**Bagging performance by ensemble size**
+
+![Bagging performance by ensemble size](reports/figures/23_cell88.png)
+
+**Random forest performance by feature count**
+
+![Random forest performance by feature count](reports/figures/24_cell90.png)
+
+**Random forest importance by pixel and band**
+
+![Random forest importance by pixel and band](reports/figures/25_fig_rf_importance.png)
+
+**Boosting performance across iterations**
+
+![Boosting performance across iterations](reports/figures/26_fig_boosting.png)
+
+**RBF support vector machine validation accuracy**
+
+![RBF support vector machine validation accuracy](reports/figures/27_cell99.png)
+
+**Contribution of neighboring pixels**
+
+![Contribution of neighboring pixels](reports/figures/28_fig_ablation.png)
+
+</details>
+
 ## How to run
 
 **Colab (easiest):** upload the notebook and choose *Runtime > Run all*. The dataset is downloaded automatically.
 
 **Locally:**
 ```bash
-pip install numpy pandas matplotlib seaborn scipy scikit-learn xgboost lightgbm
-jupyter notebook satellite_land_cover_classification_executed.ipynb
+pip install notebook numpy pandas matplotlib seaborn scipy scikit-learn xgboost lightgbm
+cd notebooks
+jupyter notebook satellite_land_cover.ipynb
 ```
 XGBoost and LightGBM are optional; the notebook skips them if they are not installed.
 
@@ -81,10 +268,13 @@ XGBoost and LightGBM are optional; the notebook skips them if they are not insta
 
 ```
 .
-├── satellite_land_cover_classification_executed.ipynb   # full analysis with outputs
-├── README.md
-└── (generated when you run it: model_results.csv and fig_*.png)
+├── notebooks/satellite_land_cover.ipynb
+├── reports/figures/
+├── reports/satellite_profiling_report.html
+└── README.md
 ```
+
+[Open the notebook](notebooks/satellite_land_cover.ipynb)
 
 ## Limitations and future work
 
