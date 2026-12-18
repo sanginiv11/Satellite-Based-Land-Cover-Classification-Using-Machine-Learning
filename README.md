@@ -72,8 +72,9 @@ The results are also compared with the original 1994 Statlog study, where KNN wa
 
 **Locally:**
 ```bash
-pip install numpy pandas matplotlib seaborn scipy scikit-learn xgboost lightgbm
-jupyter notebook satellite_land_cover_classification_executed.ipynb
+pip install notebook numpy pandas matplotlib seaborn scipy scikit-learn xgboost lightgbm
+cd notebooks
+jupyter notebook satellite_land_cover.ipynb
 ```
 XGBoost and LightGBM are optional; the notebook skips them if they are not installed.
 
@@ -81,10 +82,15 @@ XGBoost and LightGBM are optional; the notebook skips them if they are not insta
 
 ```
 .
-├── satellite_land_cover_classification_executed.ipynb   # full analysis with outputs
-├── README.md
-└── (generated when you run it: model_results.csv and fig_*.png)
+├── notebooks/satellite_land_cover.ipynb
+├── reports/figures/
+├── reports/satellite_profiling_report.html
+└── README.md
 ```
+
+[Open the notebook](notebooks/satellite_land_cover.ipynb) · [Browse figures](reports/figures/)
+
+![Confusion matrix for the selected classifier](reports/figures/32_fig_champion_cm.png)
 
 ## Limitations and future work
 
